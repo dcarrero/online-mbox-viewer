@@ -4,6 +4,13 @@ All notable changes to Online Mbox Viewer are documented in this file.
 
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## v0.9.0
+
+- Upgrade Astro 5.18 → 7.4 (plus @astrojs/sitemap 3.7.7, @astrojs/check 0.9.12, Tailwind 4.3.5)
+- Set compressHTML: true to keep the Astro 5/6 whitespace behaviour (Astro 7 defaults to "jsx", which drops spaces between inline elements); visible text of all 60 pages verified identical
+- Upgrade DOMPurify 3.5.1 (clears 9 advisories), postal-mime 4.2.1, sharp 0.35.6, TypeScript 6.0.3
+- Pin Node 22.24.0 in .node-version (Astro 7 needs >= 22.23.4); CI now reads .node-version and package.json declares engines
+
 ## v0.8.2
 
 - Polish the Arca Mail Backup copy in all 10 languages (German now uses du, like the rest of the home page)

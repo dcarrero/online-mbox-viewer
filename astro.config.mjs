@@ -133,6 +133,10 @@ function contentSecurityPolicy() {
 export default defineConfig({
   site: "https://onlinemboxviewer.com",
   trailingSlash: "always",
+  // Astro 7 cambió el valor por defecto a "jsx", que borra el espacio entre
+  // elementos en línea ("<a>x</a> <b>y</b>" → "xy"). Con true se conserva el
+  // comportamiento de Astro 5/6, con el que está escrito todo el marcado.
+  compressHTML: true,
   prefetch: {
     prefetchAll: true,
     defaultStrategy: "hover",
