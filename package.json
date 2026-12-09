@@ -1,7 +1,7 @@
 {
   "name": "onlinemboxviewer",
   "type": "module",
-  "version": "0.9.1",
+  "version": "0.9.2",
   "description": "Online MBOX Viewer — read .mbox email archives in your browser. Free, private, 100% client-side (Astro).",
   "homepage": "https://onlinemboxviewer.com",
   "author": "David Carrero Fernández-Baillo <https://carrero.es>",
@@ -19,7 +19,8 @@
     "check": "astro check",
     "release": "bash scripts/release.sh",
     "smoke": "node scripts/smoke.mjs",
-    "verify": "astro build && astro check && node scripts/smoke.mjs"
+    "test": "vitest run",
+    "verify": "astro build && astro check && node scripts/smoke.mjs && vitest run"
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.7",
@@ -30,9 +31,11 @@
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
     "@tailwindcss/vite": "^4.3.5",
+    "jsdom": "^31.0.1",
     "sharp": "^0.35.6",
     "tailwindcss": "^4.3.5",
-    "typescript": "^6.0.3"
+    "typescript": "^6.0.3",
+    "vitest": "^5.1.2"
   },
   "engines": {
     "node": ">=22.23.4"

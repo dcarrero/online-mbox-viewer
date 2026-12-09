@@ -44,6 +44,7 @@ export const ko: Partial<Record<UIKey, string>> = {
   "cookie.accept": "동의",
   "cookie.reject": "거부",
   "cookie.more": "개인정보처리방침",
+  "cookie.label": "쿠키 동의",
 
   "site.name": "온라인 MBOX 뷰어",
   "site.tagline": ".mbox 파일을 온라인에서 읽기 — 무료, 비공개, 브라우저에서",

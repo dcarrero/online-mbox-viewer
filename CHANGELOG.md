@@ -4,6 +4,30 @@ All notable changes to Online Mbox Viewer are documented in this file.
 
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## v0.9.2
+
+- Tests: Vitest suite for the mbox parser and the HTML sanitizer (32 cases: mboxrd, CRLF, loose .eml, binaries, RFC 2047 charsets, the 80,000-space header, script/style/tracking-pixel stripping, cid: images, CSP); runs in pnpm verify and CI
+- Refactor: parsing and sanitizing moved out of mbox-viewer.ts into src/scripts/mbox/{parse,sanitize}.ts so they can be tested
+- Dropping a Google Takeout .zip or an Outlook .pst now says what it is and what to do, instead of a generic read error
+- Unencoded 8-bit headers fall back to windows-1252 ("José", not "Jos�"); email documents get no-referrer, and area/SVG links get rel=noreferrer too
+- Smoke test: every MB/Mo figure in src/data, the READMEs and llms.txt must equal SITE.webViewerMaxMB
+- Accessibility: FAQ questions are h2 headings; comparison table has a caption and a keyboard-scrollable region; language names carry their own lang; header and language menus close on Escape and when focus leaves; smooth scrolling honours reduced motion; translated cookie banner label
+- Cookie banner is more compact on phones (143 → 113 px) and comes first in keyboard order
+- CI: read-only permissions, actions pinned by SHA and updated (checkout v7, setup-node v7, pnpm/action-setup v6), no persisted credentials
+- Fix scripts/release.sh: a "%" in a bullet broke the CHANGELOG update silently; restore the lost v0.9.1 entry and remove the CHANGELOG.md.tmp it committed
+
+## v0.9.1
+
+- Fix: a label filter carried over to the next file, leaving an empty list with no way back
+- Fix: on phones the "file too large" error appeared below the fold and behind the cookie banner; it now scrolls into view
+- Keyboard: the message list is one Tab stop with Arrow/Home/End navigation (it was one stop per message)
+- Focus: opening a message on a stacked layout moves focus to its subject, a new "Back to the list" button returns to it, and "Show images" no longer drops focus to the page body
+- The message count shows "N of M" while a label filter is active; store buttons now name their product for screen readers (Mbox Viewer vs Arca Mail Backup)
+- Clipped focus rings in the list fixed; the selected message gets a visible bar, not only a faint tint
+- Performance: cached date formatters and time-budgeted list batches cut main-thread blocking ~30% on a 13,000-message file
+- Race fix: a slow message parse can no longer overwrite a newer one; re-choosing the same file now reloads it
+- Security headers: HSTS and Cross-Origin-Opener-Policy; smoke test asserts HSTS
+
 ## v0.9.0
 
 - Upgrade Astro 5.18 → 7.4 (plus @astrojs/sitemap 3.7.7, @astrojs/check 0.9.12, Tailwind 4.3.5)

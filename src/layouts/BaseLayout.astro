@@ -63,7 +63,7 @@ const schemaList = schema ? (Array.isArray(schema) ? schema : [schema]) : [];
 ---
 
 <!doctype html>
-<html lang={meta.htmlLang} dir={meta.dir} class="scroll-smooth">
+<html lang={meta.htmlLang} dir={meta.dir}>
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -224,6 +224,10 @@ const schemaList = schema ? (Array.isArray(schema) ? schema : [schema]) : [];
       {t("common.skip_to_content")}
     </a>
 
+    <!-- Pronto en el DOM: es fixed abajo, pero con el teclado se llegaba a él
+         tras recorrer toda la página (34 Tab en la home). -->
+    <CookieBanner locale={locale} />
+
     <Header locale={locale} />
 
     <main id="main">
@@ -231,8 +235,6 @@ const schemaList = schema ? (Array.isArray(schema) ? schema : [schema]) : [];
     </main>
 
     <Footer locale={locale} />
-
-    <CookieBanner locale={locale} />
 
   </body>
 </html>

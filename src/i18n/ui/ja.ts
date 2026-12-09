@@ -44,6 +44,7 @@ export const ja: Partial<Record<UIKey, string>> = {
   "cookie.accept": "同意する",
   "cookie.reject": "拒否する",
   "cookie.more": "プライバシー",
+  "cookie.label": "Cookie の同意",
 
   "site.name": "オンライン MBOX ビューア",
   "site.tagline": ".mbox ファイルをオンラインで読む — 無料・プライベート・ブラウザ内",

@@ -43,17 +43,30 @@ perl -0pi -e "s/(\"version\":\\s*\")[0-9]+\\.[0-9]+\\.[0-9]+(\")/\${1}$VERSION\$
 perl -0pi -e "s/(version:\\s*\")[0-9]+\\.[0-9]+\\.[0-9]+(\")/\${1}$VERSION\${2}/" src/lib/site.ts
 
 # 2) Build the CHANGELOG section
-SECTION="## v$VERSION\n\n"
+NL=$'\n'
+SECTION="## v$VERSION$NL$NL"
 for b in "${BULLETS[@]}"; do
-  SECTION="$SECTION- $b\n"
+  SECTION="$SECTION- $b$NL"
 done
+export SECTION
 
-# Insert before the first existing "## v" heading
-awk -v section="$SECTION" '
-  !done && /^## v/ { printf section "\n"; done=1 }
+# Insert before the first existing "## v" heading.
+# The section goes through "%s", never as printf's format string: a bullet
+# with a "%" in it ("~30% faster") made awk fail, the mv never ran, and the
+# script still printed ✓ — v0.9.1 shipped without its CHANGELOG entry and
+# with CHANGELOG.md.tmp committed instead.
+# Through ENVIRON, not -v: -v would also eat backslashes in the bullets.
+if ! awk '
+  BEGIN { section = ENVIRON["SECTION"] }
+  !done && /^## v/ { printf "%s\n", section; done=1 }
   { print }
-  END { if (!done) printf "\n" section }
-' CHANGELOG.md > CHANGELOG.md.tmp && mv CHANGELOG.md.tmp CHANGELOG.md
+  END { if (!done) printf "\n%s", section }
+' CHANGELOG.md > CHANGELOG.md.tmp; then
+  rm -f CHANGELOG.md.tmp
+  echo "Error: could not update CHANGELOG.md (the version was already bumped; revert package.json and src/lib/site.ts)" >&2
+  exit 1
+fi
+mv CHANGELOG.md.tmp CHANGELOG.md
 
 echo "✓ version → $VERSION (package.json, src/lib/site.ts)"
 echo "✓ CHANGELOG.md updated"

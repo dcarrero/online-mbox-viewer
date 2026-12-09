@@ -142,5 +142,36 @@ for (let i = 1; i < bloques.length; i++) {
   check(`viewer.ts: ${nombre} está completo`, faltan.length === 0, `faltan: ${faltan.join(", ")}`);
 }
 
+// El límite del visor (SITE.webViewerMaxMB) está escrito a mano en ~70 textos:
+// los 10 idiomas de src/data, los 10 README y llms.txt. Al subirlo de 25 a 50
+// (v0.8.0) se escapó el alemán. Toda cifra en MB/Mo de esos ficheros es el
+// límite: si algún día hace falta otra, que se excluya aquí con su motivo.
+console.log("\nLímite de tamaño en los textos");
+const maxMB = Number(readFileSync("src/lib/site.ts", "utf8").match(/webViewerMaxMB:\s*(\d+)/)?.[1]);
+check("SITE.webViewerMaxMB se lee", maxMB > 0, "no se encuentra webViewerMaxMB en src/lib/site.ts");
+const textos = (d, out = []) => {
+  for (const e of readdirSync(d)) {
+    const f = join(d, e);
+    statSync(f).isDirectory() ? textos(f, out) : e.endsWith(".ts") && out.push(f);
+  }
+  return out;
+};
+const conLimite = [
+  ...textos("src/data"),
+  ...readdirSync(".").filter((f) => /^README.*\.md$/.test(f)),
+  "public/llms.txt",
+];
+const distintos = [];
+for (const f of conLimite) {
+  for (const m of readFileSync(f, "utf8").matchAll(/(\d[\d.,]*) ?(MB|Mo)\b/g)) {
+    if (Number(m[1]) !== maxMB) distintos.push(`${f}: "${m[0]}"`);
+  }
+}
+check(
+  `todas las cifras en MB/Mo de los textos son ${maxMB}`,
+  distintos.length === 0,
+  distintos.slice(0, 8).join("\n        "),
+);
+
 console.log(`\n${failed === 0 ? "TODO OK" : failed + " COMPROBACIONES FALLAN"}\n`);
 process.exit(failed === 0 ? 0 : 1);

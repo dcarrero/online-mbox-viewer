@@ -44,6 +44,7 @@ export const de: Partial<Record<UIKey, string>> = {
   "cookie.accept": "Akzeptieren",
   "cookie.reject": "Ablehnen",
   "cookie.more": "Datenschutz",
+  "cookie.label": "Cookie-Einwilligung",
 
   "site.name": "Online-MBOX-Viewer",
   "site.tagline": ".mbox-Dateien online lesen — kostenlos, privat, im Browser",

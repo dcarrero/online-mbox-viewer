@@ -50,6 +50,7 @@ export const en = {
   "cookie.accept": "Accept",
   "cookie.reject": "Reject",
   "cookie.more": "Privacy",
+  "cookie.label": "Cookie consent",
 
   // Meta por defecto
   "site.name": "Online Mbox Viewer",

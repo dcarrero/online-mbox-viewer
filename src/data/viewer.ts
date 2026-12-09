@@ -24,6 +24,8 @@ export interface ViewerCopy {
   tooLarge: string;
   empty: string;
   error: string;
+  errorZip: string; // se ha soltado un .zip (p. ej. Google Takeout)
+  errorPst: string; // se ha soltado un .pst de Outlook
   noSubject: string;
   noSender: string;
   messages: string;
@@ -62,6 +64,8 @@ function build(max: number): Record<string, ViewerCopy> {
       tooLarge: `This file is {mb} MB. The online viewer is limited to {max} MB — get the desktop app for larger archives.`,
       empty: "No email messages were found in this file.",
       error: "This file could not be read as an MBOX archive.",
+      errorZip: "This is a ZIP archive, not an MBOX file. Unzip it first — Google Takeout exports come zipped — and open the .mbox inside.",
+      errorPst: "This is an Outlook PST file, not MBOX. This viewer only reads .mbox files.",
       noSubject: "(no subject)",
       noSender: "(unknown sender)",
       messages: "{n} messages",
@@ -98,6 +102,8 @@ function build(max: number): Record<string, ViewerCopy> {
       tooLarge: `Este fichero ocupa {mb} MB. El visor online está limitado a {max} MB — descarga la app de escritorio para archivos más grandes.`,
       empty: "No se encontró ningún correo en este fichero.",
       error: "No se pudo leer este fichero como archivo MBOX.",
+      errorZip: "Es un archivo ZIP, no un MBOX. Descomprímelo primero (las exportaciones de Google Takeout vienen comprimidas) y abre el .mbox que contiene.",
+      errorPst: "Es un fichero PST de Outlook, no un MBOX. Este visor solo lee ficheros .mbox.",
       noSubject: "(sin asunto)",
       noSender: "(remitente desconocido)",
       messages: "{n} mensajes",
@@ -134,6 +140,8 @@ function build(max: number): Record<string, ViewerCopy> {
       tooLarge: `Diese Datei ist {mb} MB groß. Der Online-Viewer ist auf {max} MB begrenzt — hol dir die Desktop-App für größere Archive.`,
       empty: "In dieser Datei wurden keine E-Mails gefunden.",
       error: "Diese Datei konnte nicht als MBOX-Archiv gelesen werden.",
+      errorZip: "Das ist ein ZIP-Archiv, keine MBOX-Datei. Entpacke es zuerst (Google-Takeout-Exporte sind gepackt) und öffne die .mbox-Datei darin.",
+      errorPst: "Das ist eine Outlook-PST-Datei, keine MBOX. Dieser Viewer liest nur .mbox-Dateien.",
       noSubject: "(kein Betreff)",
       noSender: "(unbekannter Absender)",
       messages: "{n} Nachrichten",
@@ -170,6 +178,8 @@ function build(max: number): Record<string, ViewerCopy> {
       tooLarge: `Ce fichier fait {mb} Mo. La visionneuse en ligne est limitée à {max} Mo — téléchargez l'application de bureau pour les archives plus volumineuses.`,
       empty: "Aucun e-mail n'a été trouvé dans ce fichier.",
       error: "Ce fichier n'a pas pu être lu comme une archive MBOX.",
+      errorZip: "C'est une archive ZIP, pas un fichier MBOX. Décompressez-la d'abord (les exports Google Takeout sont compressés) et ouvrez le fichier .mbox qu'elle contient.",
+      errorPst: "C'est un fichier PST d'Outlook, pas un MBOX. Cette visionneuse ne lit que les fichiers .mbox.",
       noSubject: "(sans objet)",
       noSender: "(expéditeur inconnu)",
       messages: "{n} messages",
@@ -206,6 +216,8 @@ function build(max: number): Record<string, ViewerCopy> {
       tooLarge: `Este arquivo tem {mb} MB. O visualizador online é limitado a {max} MB — baixe o app de desktop para arquivos maiores.`,
       empty: "Nenhum e-mail foi encontrado neste arquivo.",
       error: "Não foi possível ler este arquivo como um arquivo MBOX.",
+      errorZip: "Este é um arquivo ZIP, não um MBOX. Descompacte-o primeiro (as exportações do Google Takeout vêm compactadas) e abra o .mbox que está dentro.",
+      errorPst: "Este é um arquivo PST do Outlook, não um MBOX. Este visualizador só lê arquivos .mbox.",
       noSubject: "(sem assunto)",
       noSender: "(remetente desconhecido)",
       messages: "{n} mensagens",
@@ -242,6 +254,8 @@ function build(max: number): Record<string, ViewerCopy> {
       tooLarge: `このファイルは{mb}MBです。オンラインビューアは{max}MBまでです — 大きなアーカイブにはデスクトップアプリをご利用ください。`,
       empty: "このファイルにメールが見つかりませんでした。",
       error: "このファイルをMBOXアーカイブとして読み込めませんでした。",
+      errorZip: "これはMBOXではなくZIPファイルです。先に展開してから（Google Takeoutのエクスポートは圧縮されています）、中の.mboxファイルを開いてください。",
+      errorPst: "これはMBOXではなくOutlookのPSTファイルです。このビューアは.mboxファイルのみ読み込めます。",
       noSubject: "(件名なし)",
       noSender: "(送信者不明)",
       messages: "{n}件のメッセージ",
@@ -278,6 +292,8 @@ function build(max: number): Record<string, ViewerCopy> {
       tooLarge: `Questo file è di {mb} MB. Il visualizzatore online è limitato a {max} MB — scarica l'app desktop per archivi più grandi.`,
       empty: "Nessuna e-mail trovata in questo file.",
       error: "Impossibile leggere questo file come archivio MBOX.",
+      errorZip: "Questo è un archivio ZIP, non un file MBOX. Estrailo prima (le esportazioni di Google Takeout sono compresse) e apri il file .mbox al suo interno.",
+      errorPst: "Questo è un file PST di Outlook, non un MBOX. Questo visualizzatore legge solo file .mbox.",
       noSubject: "(nessun oggetto)",
       noSender: "(mittente sconosciuto)",
       messages: "{n} messaggi",
@@ -314,6 +330,8 @@ function build(max: number): Record<string, ViewerCopy> {
       tooLarge: `Dit bestand is {mb} MB. De online viewer is beperkt tot {max} MB — download de desktop-app voor grotere archieven.`,
       empty: "Er zijn geen e-mails gevonden in dit bestand.",
       error: "Dit bestand kon niet als MBOX-archief worden gelezen.",
+      errorZip: "Dit is een ZIP-archief, geen MBOX-bestand. Pak het eerst uit (Google Takeout-exports zijn gezipt) en open het .mbox-bestand dat erin zit.",
+      errorPst: "Dit is een Outlook PST-bestand, geen MBOX. Deze viewer leest alleen .mbox-bestanden.",
       noSubject: "(geen onderwerp)",
       noSender: "(onbekende afzender)",
       messages: "{n} berichten",
@@ -350,6 +368,8 @@ function build(max: number): Record<string, ViewerCopy> {
       tooLarge: `이 파일은 {mb}MB입니다. 온라인 뷰어는 {max}MB로 제한됩니다 — 더 큰 아카이브는 데스크톱 앱을 받으세요.`,
       empty: "이 파일에서 이메일을 찾을 수 없습니다.",
       error: "이 파일을 MBOX 아카이브로 읽을 수 없습니다.",
+      errorZip: "MBOX가 아니라 ZIP 파일입니다. 먼저 압축을 푼 다음(Google 테이크아웃 내보내기는 압축되어 있습니다) 안에 있는 .mbox 파일을 여세요.",
+      errorPst: "MBOX가 아니라 Outlook PST 파일입니다. 이 뷰어는 .mbox 파일만 읽을 수 있습니다.",
       noSubject: "(제목 없음)",
       noSender: "(보낸 사람 불명)",
       messages: "메시지 {n}개",
@@ -386,6 +406,8 @@ function build(max: number): Record<string, ViewerCopy> {
       tooLarge: `Ten plik ma {mb} MB. Przeglądarka online jest ograniczona do {max} MB — pobierz aplikację desktopową dla większych archiwów.`,
       empty: "W tym pliku nie znaleziono żadnych wiadomości.",
       error: "Nie udało się odczytać tego pliku jako archiwum MBOX.",
+      errorZip: "To archiwum ZIP, a nie plik MBOX. Najpierw je rozpakuj (eksporty z Google Takeout są spakowane) i otwórz plik .mbox ze środka.",
+      errorPst: "To plik PST programu Outlook, a nie MBOX. Ta przeglądarka odczytuje tylko pliki .mbox.",
       noSubject: "(brak tematu)",
       noSender: "(nieznany nadawca)",
       messages: "Wiadomości: {n}",
