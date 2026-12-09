@@ -23,6 +23,7 @@ export const fr: LegalContent = {
         heading: "Ce que le site web lui-même collecte",
         paragraphs: [
           "Le site utilise Google Analytics 4 en mode sans cookies par défaut (Consent Mode v2). Aucun cookie d'analyse n'est installé sauf si vous l'acceptez explicitement dans la bannière de cookies. Les adresses IP sont anonymisées.",
+          "Nous utilisons également Cloudflare Web Analytics, fourni par notre hébergeur, pour compter les visites des pages. Il ne dépose aucun cookie, ne stocke rien dans votre navigateur et ne vous suit pas d'un site à l'autre ; il fonctionne donc quel que soit votre choix concernant les cookies. Comme Google Analytics, il ne voit jamais le contenu de vos fichiers.",
           "Nous enregistrons une petite préférence dans le localStorage de votre navigateur pour le thème de couleur (clair/sombre) et pour votre choix de cookies. Elles ne quittent jamais votre navigateur.",
         ],
       },

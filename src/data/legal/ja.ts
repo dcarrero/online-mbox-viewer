@@ -23,6 +23,7 @@ export const ja: LegalContent = {
         heading: "ウェブサイト自体が収集する情報",
         paragraphs: [
           "このウェブサイトは、デフォルトで Cookie を使用しないモード（Consent Mode v2）の Google Analytics 4 を使用します。Cookie バナーで明示的に同意しない限り、分析用 Cookie は設定されません。IP アドレスは匿名化されます。",
+          "また、ホスティング事業者が提供する Cloudflare Web Analytics を使ってページの閲覧数を集計しています。Cookie を設定せず、ブラウザに何も保存せず、サイトをまたいだ追跡も行わないため、Cookie の選択にかかわらず動作します。Google Analytics と同様に、ファイルの内容を見ることはありません。",
           "カラーテーマ（ライト／ダーク）と Cookie の選択について、ブラウザの localStorage にわずかな設定を保存します。これらがブラウザから外に出ることは決してありません。",
         ],
       },

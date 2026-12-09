@@ -23,6 +23,7 @@ export const nl: LegalContent = {
         heading: "Wat de website zelf verzamelt",
         paragraphs: [
           "De website gebruikt standaard Google Analytics 4 in cookieloze modus (Consent Mode v2). Er worden geen analytische cookies geplaatst tenzij je ze uitdrukkelijk accepteert in de cookiebanner. IP-adressen worden geanonimiseerd.",
+          "Daarnaast gebruiken we Cloudflare Web Analytics van onze hostingprovider om paginabezoeken te tellen. Het plaatst geen cookies, slaat niets op in je browser en volgt je niet van website naar website; daarom werkt het los van je cookiekeuze. Net als Google Analytics ziet het nooit de inhoud van je bestanden.",
           "We bewaren een kleine voorkeur in de localStorage van je browser voor het kleurthema (licht/donker) en voor je cookiekeuze. Deze verlaten je browser nooit.",
         ],
       },

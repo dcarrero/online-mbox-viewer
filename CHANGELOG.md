@@ -4,6 +4,10 @@ All notable changes to Online Mbox Viewer are documented in this file.
 
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## v0.9.4
+
+- Privacy policy (all 10 languages): disclose Cloudflare Web Analytics, which Cloudflare Pages injects at the edge — cookieless, stores nothing in the browser, runs regardless of the cookie choice, never sees file contents
+
 ## v0.9.3
 
 - Legal pages: effective date moved to December 2026 and now comes from one constant (SITE.legalUpdated), formatted per language with Intl (also fixes the capitalised month in Dutch and Italian)
