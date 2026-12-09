@@ -3,7 +3,7 @@ import type { CompareContent } from "./types";
 export const fr: CompareContent = {
   title: "Visualiseur en ligne vs application de bureau",
   description:
-    "Comparez la visionneuse MoOX en ligne gratuite avec l'application de bureau Mbox Viewer pour Mac et Windows — taille de fichier, recherche, confidentialité et utilisation hors ligne.",
+    "Comparez la visionneuse MBOX en ligne gratuite avec l'application de bureau Mbox Viewer pour Mac et Windows — taille de fichier, recherche, confidentialité et utilisation hors ligne.",
   intro:
     "Les deux lisent votre courrier de façon locale et privée. La visionneuse du navigateur est le moyen le plus rapide de jeter un œil à une petite archive ; l'application de bureau est conçue pour les grandes archives et les fonctions avancées.",
   onlineLabel: "Visualiseur en ligne",

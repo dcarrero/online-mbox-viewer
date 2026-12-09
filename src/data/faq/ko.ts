@@ -20,7 +20,7 @@ export const ko: FaqContent = {
     },
     {
       q: "어떤 이메일 앱이 .mbox 파일을 내보내나요?",
-      a: "Apple Mail(메일박스 ▸ 메일박스 내보내기), Mozilla Thunderbird(ImportExportTools NG 부가 기능 사용), Google Takeout(Gmail을 단일 .mbox로 내보냄)이 모두 .mbox 파일을 생성합니다. 다른 많은 클라이언트도 이 형식을 가져오거나 내보낼 수 있습니다.",
+      a: "Apple Mail(메일상자 ▸ 메일상자 내보내기), Mozilla Thunderbird(ImportExportTools NG 부가 기능 사용), Google Takeout(Gmail을 단일 .mbox로 내보냄)이 모두 .mbox 파일을 생성합니다. 다른 많은 클라이언트도 이 형식을 가져오거나 내보낼 수 있습니다.",
     },
     {
       q: ".eml 파일도 열 수 있나요?",

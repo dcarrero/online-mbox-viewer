@@ -32,7 +32,7 @@ export const pl: Partial<Record<UIKey, string>> = {
   "footer.legal": "Informacje prawne",
   "footer.privacy": "Polityka prywatności",
   "footer.terms": "Warunki korzystania",
-  "footer.desktop_app": "Aplikacja desktopowa na Maca i Windows",
+  "footer.desktop_app": "Aplikacja desktopowa na macOS i Windows",
   "footer.rights": "Wszelkie prawa zastrzeżone.",
   "footer.open_source": "Otwarty kod na GitHub",
   "footer.based_on": "Oparte na",

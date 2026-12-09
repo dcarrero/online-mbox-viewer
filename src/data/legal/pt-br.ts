@@ -1,6 +1,7 @@
 import type { LegalContent } from "./types";
+import { legalUpdated } from "./updated";
 
-const UPDATED = "Junho de 2026";
+const UPDATED = legalUpdated("pt-BR");
 
 export const ptbr: LegalContent = {
   privacy: {

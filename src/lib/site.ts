@@ -12,11 +12,17 @@ export const SITE = {
   url: "https://onlinemboxviewer.com",
 
   /** Versión del sitio web. Se muestra en el pie. */
-  version: "0.9.2",
+  version: "0.9.3",
   repoUrl: "https://github.com/dcarrero/online-mbox-viewer",
 
   // Visor web (100% en el navegador, nada se sube): límite de tamaño por fichero.
   webViewerMaxMB: 50,
+  /**
+   * Fecha de vigencia de privacidad y términos (AAAA-MM). Se formatea en cada
+   * idioma con Intl (src/data/legal/updated.ts). Muévela SOLO cuando cambie el
+   * contenido de esas páginas, no en cada release.
+   */
+  legalUpdated: "2026-12",
 
   // App de escritorio (publicidad / ficheros grandes)
   desktopName: "Mbox Viewer",

@@ -4,6 +4,15 @@ All notable changes to Online Mbox Viewer are documented in this file.
 
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## v0.9.3
+
+- Legal pages: effective date moved to December 2026 and now comes from one constant (SITE.legalUpdated), formatted per language with Intl (also fixes the capitalised month in Dutch and Italian)
+- French: fix "visionneuse MoOX" (a stray MB→Mo replacement) in the FAQ and the comparison page
+- Korean: Apple Mail's menu is 메일상자, not 메일박스; navigation landmarks are now 주 메뉴 / 모바일 메뉴
+- Polish: "przeglądarka internetowa" (web browser) → "przeglądarka online" for the viewer; "na macOS i Windows" instead of the half-declined "na Maca i Windows"
+- Wording review of the v0.9.1–0.9.2 strings (ZIP/PST hints in de, ja, ko, nl, pl) and Japanese spacing fixes
+- Verified that Google Analytics on the viewer page never receives attachment names: only page_view and user_engagement are sent when an attachment is downloaded
+
 ## v0.9.2
 
 - Tests: Vitest suite for the mbox parser and the HTML sanitizer (32 cases: mboxrd, CRLF, loose .eml, binaries, RFC 2047 charsets, the 80,000-space header, script/style/tracking-pixel stripping, cid: images, CSP); runs in pnpm verify and CI

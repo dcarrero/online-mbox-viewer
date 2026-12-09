@@ -7,7 +7,7 @@ export const fr: FaqContent = {
   intro: "Tout ce que vous pourriez vouloir savoir avant d'ouvrir votre fichier .mbox dans le navigateur.",
   items: [
     {
-      q: "La visionneuse MoOX en ligne est-elle sûre ?",
+      q: "La visionneuse MBOX en ligne est-elle sûre ?",
       a: "Oui. Votre fichier est lu intégralement dans votre navigateur — il n'est jamais téléversé vers un serveur. Le HTML des messages est assaini avec DOMPurify et affiché dans un iframe isolé (sandbox), et les images distantes sont bloquées par défaut pour stopper les pixels de pistage.",
     },
     {
