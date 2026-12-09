@@ -36,6 +36,8 @@ export interface ViewerCopy {
   to: string;
   date: string;
   allLabels: string;
+  messagesFiltered: string; // {n} visibles de {total}
+  backToList: string;
   mobileNote: string;
 }
 
@@ -72,6 +74,8 @@ function build(max: number): Record<string, ViewerCopy> {
       to: "To",
       date: "Date",
       allLabels: "All labels",
+      messagesFiltered: "{n} of {total} messages",
+      backToList: "Back to the list",
       mobileNote:
         "The online viewer is built for desktop and iPad. On a phone the screen is too small to read comfortably — open it on a bigger device, or use the desktop app.",
     },
@@ -106,6 +110,8 @@ function build(max: number): Record<string, ViewerCopy> {
       to: "Para",
       date: "Fecha",
       allLabels: "Todas las etiquetas",
+      messagesFiltered: "{n} de {total} mensajes",
+      backToList: "Volver a la lista",
       mobileNote:
         "El visor online está pensado para escritorio y iPad. En el móvil la pantalla es demasiado pequeña para leer con comodidad — ábrelo en un dispositivo más grande o usa la app de escritorio.",
     },
@@ -140,6 +146,8 @@ function build(max: number): Record<string, ViewerCopy> {
       to: "An",
       date: "Datum",
       allLabels: "Alle Labels",
+      messagesFiltered: "{n} von {total} Nachrichten",
+      backToList: "Zurück zur Liste",
       mobileNote:
         "Der Online-Viewer ist für Desktop und iPad gemacht. Auf dem Smartphone ist der Bildschirm zu klein zum bequemen Lesen — öffne ihn auf einem größeren Gerät oder nutze die Desktop-App.",
     },
@@ -174,6 +182,8 @@ function build(max: number): Record<string, ViewerCopy> {
       to: "À",
       date: "Date",
       allLabels: "Tous les libellés",
+      messagesFiltered: "{n} sur {total} messages",
+      backToList: "Retour à la liste",
       mobileNote:
         "La visionneuse en ligne est conçue pour ordinateur et iPad. Sur téléphone, l'écran est trop petit pour une lecture confortable — ouvrez-la sur un appareil plus grand ou utilisez l'application de bureau.",
     },
@@ -208,6 +218,8 @@ function build(max: number): Record<string, ViewerCopy> {
       to: "Para",
       date: "Data",
       allLabels: "Todos os marcadores",
+      messagesFiltered: "{n} de {total} mensagens",
+      backToList: "Voltar à lista",
       mobileNote:
         "O visualizador online foi feito para desktop e iPad. No celular a tela é pequena demais para ler com conforto — abra em um dispositivo maior ou use o app de desktop.",
     },
@@ -242,6 +254,8 @@ function build(max: number): Record<string, ViewerCopy> {
       to: "宛先",
       date: "日付",
       allLabels: "すべてのラベル",
+      messagesFiltered: "{total}件中{n}件のメッセージ",
+      backToList: "一覧に戻る",
       mobileNote:
         "オンラインビューアはデスクトップとiPad向けに設計されています。スマートフォンでは画面が小さく読みづらいため、大きなデバイスで開くかデスクトップアプリをご利用ください。",
     },
@@ -276,6 +290,8 @@ function build(max: number): Record<string, ViewerCopy> {
       to: "A",
       date: "Data",
       allLabels: "Tutte le etichette",
+      messagesFiltered: "{n} di {total} messaggi",
+      backToList: "Torna all'elenco",
       mobileNote:
         "Il visualizzatore online è pensato per desktop e iPad. Sullo smartphone lo schermo è troppo piccolo per leggere comodamente — aprilo su un dispositivo più grande o usa l'app desktop.",
     },
@@ -310,6 +326,8 @@ function build(max: number): Record<string, ViewerCopy> {
       to: "Aan",
       date: "Datum",
       allLabels: "Alle labels",
+      messagesFiltered: "{n} van {total} berichten",
+      backToList: "Terug naar de lijst",
       mobileNote:
         "De online viewer is gemaakt voor desktop en iPad. Op een telefoon is het scherm te klein om comfortabel te lezen — open hem op een groter apparaat of gebruik de desktop-app.",
     },
@@ -344,6 +362,8 @@ function build(max: number): Record<string, ViewerCopy> {
       to: "받는 사람",
       date: "날짜",
       allLabels: "모든 라벨",
+      messagesFiltered: "메시지 {total}개 중 {n}개",
+      backToList: "목록으로 돌아가기",
       mobileNote:
         "온라인 뷰어는 데스크톱과 iPad에 맞게 설계되었습니다. 휴대폰에서는 화면이 너무 작아 편하게 읽기 어렵습니다 — 더 큰 기기에서 열거나 데스크톱 앱을 사용하세요.",
     },
@@ -378,6 +398,8 @@ function build(max: number): Record<string, ViewerCopy> {
       to: "Do",
       date: "Data",
       allLabels: "Wszystkie etykiety",
+      messagesFiltered: "Wiadomości: {n} z {total}",
+      backToList: "Wróć do listy",
       mobileNote:
         "Przeglądarka online jest przeznaczona na komputer i iPada. Na telefonie ekran jest zbyt mały, aby wygodnie czytać — otwórz ją na większym urządzeniu lub użyj aplikacji desktopowej.",
     },

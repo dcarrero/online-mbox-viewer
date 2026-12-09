@@ -47,6 +47,8 @@ if (intro) {
 
   input?.addEventListener("change", () => {
     const f = input.files?.[0];
+    // Sin limpiar el valor, volver a elegir el mismo fichero no dispara change.
+    input.value = "";
     if (f) onFile(f, f.name);
   });
   dropzone?.addEventListener("click", () => input?.click());

@@ -31,6 +31,9 @@ console.log("\nCabeceras y CSP");
 const headers = readFileSync(join(DIST, "_headers"), "utf8");
 const csp = (headers.match(/Content-Security-Policy: (.*)/) || [])[1] || "";
 check("la CSP se genera", csp.length > 0, "no hay Content-Security-Policy en _headers");
+// Sin HSTS, la primera visita por http:// se puede interceptar y servir un
+// visor que sí suba el fichero: rompe la promesa central del sitio.
+check("hay HSTS", /^  Strict-Transport-Security: max-age=\d{8,}/m.test(headers), "falta Strict-Transport-Security");
 // El iframe srcdoc hereda esta política: sin data: mueren las imágenes cid:,
 // y sin https: "mostrar imágenes" no funciona nunca (v0.7.3).
 check("img-src permite data:", /img-src[^;]*\bdata:/.test(csp), csp);

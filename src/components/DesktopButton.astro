@@ -47,6 +47,10 @@ const ARCA_TARGET = {
 } as const;
 
 const t = (product === "arca" ? ARCA_TARGET : TARGET)[store];
+// Los botones de tienda de Mbox Viewer y de Arca tienen el mismo texto
+// ("Mac App Store"): sin el nombre del producto, un lector de pantalla
+// listaba dos enlaces idénticos con destinos distintos.
+const productName = store === "web" ? "" : product === "arca" ? SITE.arcaName : SITE.desktopName;
 ---
 
 <a
@@ -58,6 +62,7 @@ const t = (product === "arca" ? ARCA_TARGET : TARGET)[store];
 >
   {t.icon && <Icon name={t.icon} class="h-4 w-4 shrink-0" />}
   <span>{label ?? t.fallback}</span>
+  {productName && <span class="sr-only"> — {productName}</span>}
   {
     store === "web" ? (
       /* Sale a otro sitio: la flecha externa lo dice; la de avance, no. */

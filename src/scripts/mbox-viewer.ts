@@ -32,6 +32,8 @@ interface Strings {
   to: string;
   date: string;
   allLabels: string;
+  messagesFiltered: string; // {n} y {total}
+  backToList: string;
 }
 
 interface MsgIndex {
@@ -365,9 +367,20 @@ class Viewer {
   private current = -1;
   private activeLabel = "";
   private renderSeq = 0;
+  private openSeq = 0;
+  // Un Intl.DateTimeFormat por fila costaba 322 ms con 13.000 mensajes; uno
+  // cacheado, 6 ms. null si el navegador no conoce el locale.
+  private fmtShort: Intl.DateTimeFormat | null = null;
+  private fmtLong: Intl.DateTimeFormat | null = null;
 
   constructor(S: Strings) {
     this.S = S;
+    try {
+      this.fmtShort = new Intl.DateTimeFormat(S.locale, { dateStyle: "medium" });
+      this.fmtLong = new Intl.DateTimeFormat(S.locale, { dateStyle: "long", timeStyle: "short" });
+    } catch {
+      /* se usan los toString() de Date */
+    }
     const id = (x: string) => document.getElementById(x) as HTMLElement;
     this.el = {
       intro: id("mbox-intro"),
@@ -390,6 +403,38 @@ class Viewer {
       if (btn?.dataset.idx) this.open(Number(btn.dataset.idx), true);
     });
 
+    // Lista con roving tabindex: una sola parada de Tab (el mensaje actual) y
+    // flechas para moverse. Antes cada mensaje era una parada, y llegar al
+    // lector exigía recorrer la lista entera.
+    this.el.list.addEventListener("keydown", (e) => {
+      const keys = ["ArrowDown", "ArrowUp", "Home", "End"];
+      if (!keys.includes(e.key)) return;
+      const from = (e.target as HTMLElement).closest<HTMLElement>(".mbox-item");
+      if (!from) return;
+      e.preventDefault();
+      const visible = (b: Element | null | undefined) =>
+        !!b && !(b.parentElement as HTMLElement).hidden;
+      let li: Element | null | undefined = from.parentElement;
+      let next: HTMLElement | null = null;
+      if (e.key === "Home" || e.key === "End") {
+        const all = this.el.list.querySelectorAll<HTMLElement>(".mbox-item");
+        const arr = e.key === "Home" ? Array.from(all) : Array.from(all).reverse();
+        next = arr.find((b) => visible(b)) ?? null;
+      } else {
+        const step = e.key === "ArrowDown" ? "nextElementSibling" : "previousElementSibling";
+        while ((li = li?.[step])) {
+          const b = li.querySelector<HTMLElement>(".mbox-item");
+          if (visible(b)) {
+            next = b;
+            break;
+          }
+        }
+      }
+      if (!next?.dataset.idx) return;
+      next.focus();
+      this.open(Number(next.dataset.idx));
+    });
+
     // Se registra una vez, no en cada buildFilter(): abrir un segundo fichero
     // acumulaba listeners sobre el mismo <select>.
     this.el.filter?.addEventListener("change", () => {
@@ -410,6 +455,13 @@ class Viewer {
     // enlace estaba dos pantallas más abajo.
     this.el.errorCta.hidden = !offerDesktop;
     this.el.error.hidden = false;
+    // En móvil el aviso caía bajo el pliegue y detrás del banner de cookies:
+    // elegir un fichero demasiado grande no cambiaba nada visible.
+    const r = this.el.error.getBoundingClientRect();
+    if (r.top < 0 || r.bottom > window.innerHeight * 0.7) {
+      const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      this.el.error.scrollIntoView({ block: "center", behavior: still ? "auto" : "smooth" });
+    }
   }
 
   private clearObjectUrls() {
@@ -457,23 +509,39 @@ class Viewer {
     this.el.list.querySelector<HTMLElement>(".mbox-item")?.focus();
   }
 
-  private renderList() {
+  /** "N mensajes", o "N de M" con un filtro de etiqueta activo. */
+  private updateCount(visible?: number) {
     const n = this.msgs.length;
-    this.el.count.textContent = (n === 1 ? this.S.messagesOne : this.S.messages).replace(
-      "{n}",
-      String(n),
-    );
+    this.el.count.textContent =
+      this.activeLabel && visible !== undefined
+        ? this.S.messagesFiltered.replace("{n}", String(visible)).replace("{total}", String(n))
+        : (n === 1 ? this.S.messagesOne : this.S.messages).replace("{n}", String(n));
+  }
+
+  private renderList() {
+    // Estado del fichero anterior: con un filtro de etiqueta puesto, abrir un
+    // fichero sin esa etiqueta pintaba una lista vacía y sin selector.
+    this.activeLabel = "";
+    this.current = -1;
+    this.updateCount();
     this.el.list.replaceChildren();
     const seq = ++this.renderSeq;
     // Primero lo que cabe en pantalla; el resto en trozos, cediendo el hilo.
     // De una tacada, 7.557 mensajes tardaban 1,78 s con la UI congelada.
+    // Por presupuesto de tiempo y no por número de filas: con lotes fijos de
+    // 500, un móvil medio encadenaba tareas de 330 ms durante 6,6 s.
     const append = (start: number) => {
       if (seq !== this.renderSeq) return; // llegó otro fichero por el camino
-      const end = Math.min(start + (start === 0 ? 80 : 500), this.msgs.length);
       const frag = document.createDocumentFragment();
-      for (let i = start; i < end; i++) frag.appendChild(this.itemFor(i));
+      const t0 = performance.now();
+      let i = start;
+      const first = start === 0 ? 80 : Infinity;
+      while (i < this.msgs.length && i - start < first) {
+        frag.appendChild(this.itemFor(i++));
+        if ((i & 31) === 0 && performance.now() - t0 > 8) break;
+      }
       this.el.list.appendChild(frag);
-      if (end < this.msgs.length) requestAnimationFrame(() => append(end));
+      if (i < this.msgs.length) requestAnimationFrame(() => append(i));
     };
     append(0);
     this.buildFilter();
@@ -491,6 +559,7 @@ class Viewer {
     btn.className = "mbox-item";
     btn.dataset.idx = String(i);
     btn.setAttribute("aria-current", this.current === i ? "true" : "false");
+    btn.tabIndex = i === Math.max(this.current, 0) ? 0 : -1;
     btn.innerHTML =
       `<span class="mbox-item-sender">${escapeHtml(m.sender)}</span>` +
       `<span class="mbox-item-subject">${escapeHtml(m.subject)}</span>` +
@@ -502,10 +571,22 @@ class Viewer {
 
   private applyFilter() {
     const val = this.activeLabel;
+    let shown = 0;
+    for (const m of this.msgs) if (!val || m.labels.includes(val)) shown++;
     this.el.list.querySelectorAll<HTMLElement>("li[data-idx]").forEach((li) => {
       const idx = Number(li.dataset.idx);
       li.hidden = !!val && !this.msgs[idx].labels.includes(val);
     });
+    this.updateCount(shown);
+    // La parada de Tab no puede quedarse en un mensaje oculto: la lista
+    // dejaría de ser alcanzable con el teclado.
+    const items = this.el.list.querySelectorAll<HTMLElement>(".mbox-item");
+    const cur = this.el.list.querySelector<HTMLElement>('.mbox-item[aria-current="true"]');
+    const curVisible = cur && !(cur.parentElement as HTMLElement).hidden;
+    const stop = curVisible
+      ? cur
+      : Array.from(items).find((b) => !(b.parentElement as HTMLElement).hidden);
+    items.forEach((b) => (b.tabIndex = b === stop ? 0 : -1));
   }
 
   private buildFilter() {
@@ -529,46 +610,48 @@ class Viewer {
     if (!raw) return "";
     const d = new Date(raw);
     if (isNaN(d.getTime())) return raw;
-    try {
-      return new Intl.DateTimeFormat(this.S.locale, { dateStyle: "medium" }).format(d);
-    } catch {
-      return d.toDateString();
-    }
+    return this.fmtShort ? this.fmtShort.format(d) : d.toDateString();
   }
 
   private longDate(raw: string): string {
     if (!raw) return this.S.dateUnknown;
     const d = new Date(raw);
     if (isNaN(d.getTime())) return raw;
-    try {
-      return new Intl.DateTimeFormat(this.S.locale, { dateStyle: "long", timeStyle: "short" }).format(d);
-    } catch {
-      return d.toString();
-    }
+    return this.fmtLong ? this.fmtLong.format(d) : d.toString();
   }
 
   private async open(i: number, fromUser = false) {
     if (!this.bytes || i < 0 || i >= this.msgs.length) return;
     this.showRemote = false;
-    this.el.list
-      .querySelector('.mbox-item[aria-current="true"]')
-      ?.setAttribute("aria-current", "false");
-    this.el.list
-      .querySelector(`.mbox-item[data-idx="${i}"]`)
-      ?.setAttribute("aria-current", "true");
+    const seq = ++this.openSeq;
+    for (const b of this.el.list.querySelectorAll<HTMLElement>('.mbox-item[tabindex="0"], .mbox-item[aria-current="true"]')) {
+      b.setAttribute("aria-current", "false");
+      b.tabIndex = -1;
+    }
+    const btn = this.el.list.querySelector<HTMLElement>(`.mbox-item[data-idx="${i}"]`);
+    btn?.setAttribute("aria-current", "true");
+    if (btn) btn.tabIndex = 0;
     this.current = i;
+    const stacked = window.matchMedia("(max-width: 1023px)").matches;
     this.el.reader.innerHTML = `<p class="mbox-status">${escapeHtml(this.S.loading)}</p>`;
     // Por debajo de lg la lista y el lector se apilan: sin esto, tocar un
     // mensaje en móvil o en iPad vertical no produce ningún cambio visible.
-    if (fromUser && window.matchMedia("(max-width: 1023px)").matches) {
+    if (fromUser && stacked) {
       const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
       this.el.reader.scrollIntoView({ block: "start", behavior: still ? "auto" : "smooth" });
     }
     try {
       const raw = messageBytes(this.bytes, this.msgs[i]);
       const email = await PostalMime.parse(raw);
+      // Dos clics seguidos: si el primer correo tarda más en parsearse, no
+      // puede pintarse encima del segundo.
+      if (seq !== this.openSeq) return;
       this.renderMessage(email, this.msgs[i].labels);
+      // Apilados (móvil, iPad vertical) la lista queda fuera de pantalla y el
+      // foco con ella: se lleva al asunto para que se anuncie y Tab siga aquí.
+      if (fromUser && stacked) this.el.reader.querySelector<HTMLElement>(".mbox-msg-subject")?.focus({ preventScroll: true });
     } catch {
+      if (seq !== this.openSeq) return;
       this.el.reader.innerHTML = `<p class="mbox-status">${escapeHtml(this.S.error)}</p>`;
     }
   }
@@ -589,13 +672,21 @@ class Viewer {
     const head = document.createElement("div");
     head.className = "mbox-msg-head";
     head.innerHTML =
-      `<h2 class="mbox-msg-subject">${escapeHtml(subject)}</h2>` +
+      `<button type="button" class="mbox-back">← ${escapeHtml(S.backToList)}</button>` +
+      `<h2 class="mbox-msg-subject" tabindex="-1">${escapeHtml(subject)}</h2>` +
       `<dl class="mbox-msg-meta">` +
       `<div><dt>${escapeHtml(S.from)}</dt><dd>${fromHtml}</dd></div>` +
       (toHtml ? `<div><dt>${escapeHtml(S.to)}</dt><dd>${toHtml}</dd></div>` : "") +
       `<div><dt>${escapeHtml(S.date)}</dt><dd>${escapeHtml(this.longDate(email.date || ""))}</dd></div>` +
       `</dl>` +
       (labels.length ? `<div class="mbox-msg-tags">${tagPills(labels)}</div>` : "");
+    // Solo visible apilado (CSS): vuelve a la lista y al mensaje de donde se vino.
+    head.querySelector(".mbox-back")?.addEventListener("click", () => {
+      const cur = this.el.list.querySelector<HTMLElement>('.mbox-item[aria-current="true"]');
+      const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      (cur ?? this.el.list).scrollIntoView({ block: "center", behavior: still ? "auto" : "smooth" });
+      cur?.focus({ preventScroll: true });
+    });
     wrap.appendChild(head);
 
     // Cuerpo
@@ -612,6 +703,8 @@ class Viewer {
           this.showRemote = true;
           const re = buildHtmlDoc(email.html, cidMap, true);
           frame.srcdoc = re.srcdoc;
+          // Quitar el botón con el foco dentro lo tiraba a <body>.
+          frame.focus();
           bar.remove();
         });
         wrap.appendChild(bar);
