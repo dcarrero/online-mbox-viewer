@@ -4,6 +4,10 @@ All notable changes to Online Mbox Viewer are documented in this file.
 
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## v0.9.5
+
+- Security: patch 15 Dependabot alerts in transitive build dependencies — fast-uri 3.1.9, source-map-js 1.3.0, css-what 8.1.0 (pnpm override until svgo accepts v8); unused esbuild dropped from the lockfile. The generated site is unchanged
+
 ## v0.9.4
 
 - Privacy policy (all 10 languages): disclose Cloudflare Web Analytics, which Cloudflare Pages injects at the edge — cookieless, stores nothing in the browser, runs regardless of the cookie choice, never sees file contents
